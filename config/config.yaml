@@ -1,0 +1,11 @@
+youtube:
+  api_key: ""
+  channel_id: ""
+bluesky:
+  enabled: false
+  api_key: ""
+  account_id: ""
+hugo:
+  base_url: ""
+  content_dir: "/path/to/hugo/content"
+

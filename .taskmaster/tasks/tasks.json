@@ -1,0 +1,355 @@
+{
+  "master": {
+    "tasks": [
+      {
+        "id": 1,
+        "title": "Setup Project Repository",
+        "description": "Set up the project repository with necessary files and dependencies for a Go project.",
+        "status": "done",
+        "dependencies": [],
+        "priority": "high",
+        "details": "1. Create a new repository.\n2. Initialize a `go.mod` file using `go mod init <module_name>`.\n3. Add necessary dependencies using `go get`. Dependencies include: `github.com/joho/godotenv`, `gopkg.in/yaml.v2`.\n4. Create initial project structure: `src/`, `config/`, `logs/`.",
+        "testStrategy": "Verify that the project structure is correctly set up and all dependencies are managed by go modules.",
+        "subtasks": []
+      },
+      {
+        "id": 2,
+        "title": "Implement Configuration Loading",
+        "description": "Implement the configuration loading mechanism using YAML files and environment variables.",
+        "status": "done",
+        "dependencies": [
+          1
+        ],
+        "priority": "high",
+        "details": "1. Create a `config.yaml` file with default configuration values.\n2. Use `gopkg.in/yaml.v2` to parse the YAML file.\n3. Load environment variables using `github.com/joho/godotenv`.\n4. Merge YAML configuration with environment variables, giving precedence to environment variables.\n5. Implement validation for configuration parameters. Ensure the project uses Go modules for dependency management.",
+        "testStrategy": "Test that the configuration is loaded correctly from YAML and environment variables, and that validation is working as expected.",
+        "subtasks": []
+      },
+      {
+        "id": 3,
+        "title": "Implement Video Upload Functionality",
+        "description": "Implement the core functionality for uploading videos to YouTube.",
+        "status": "done",
+        "dependencies": [
+          2
+        ],
+        "priority": "high",
+        "details": "1. Authenticate with the YouTube API using OAuth 2.0.\n2. Implement video upload functionality using the `google.golang.org/api/youtube/v3` library.\n3. Allow users to specify video metadata (title, description, tags, category, privacy status) via configuration or command-line arguments.\n4. Implement progress tracking during video upload.",
+        "testStrategy": "Test that videos can be successfully uploaded to YouTube with the specified metadata.",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "",
+            "description": "Authenticate with the YouTube API using OAuth 2.0.",
+            "status": "completed",
+            "dependencies": [],
+            "details": "",
+            "testStrategy": ""
+          },
+          {
+            "id": 2,
+            "title": "",
+            "description": "Research and select appropriate Go library for interacting with the YouTube API.",
+            "status": "completed",
+            "dependencies": [],
+            "details": "",
+            "testStrategy": ""
+          },
+          {
+            "id": 3,
+            "title": "",
+            "description": "Implement video upload functionality using the selected Go library.",
+            "status": "completed",
+            "dependencies": [],
+            "details": "",
+            "testStrategy": ""
+          },
+          {
+            "id": 4,
+            "title": "",
+            "description": "Implement progress tracking during video upload.",
+            "status": "completed",
+            "dependencies": [],
+            "details": "",
+            "testStrategy": ""
+          },
+          {
+            "id": 5,
+            "title": "",
+            "description": "Allow users to specify video metadata (title, description, tags, category, privacy status) via configuration or command-line arguments.",
+            "status": "completed",
+            "dependencies": [],
+            "details": "",
+            "testStrategy": ""
+          },
+          {
+            "id": 6,
+            "title": "",
+            "description": "Replace the `youtube-api` library with `google.golang.org/api/youtube/v3` for video upload implementation.",
+            "status": "completed",
+            "dependencies": [],
+            "details": "",
+            "testStrategy": ""
+          },
+          {
+            "id": 7,
+            "title": "",
+            "description": "Update the video upload implementation to use the `google.golang.org/api/youtube/v3` library.",
+            "status": "completed",
+            "dependencies": [],
+            "details": "",
+            "testStrategy": ""
+          },
+          {
+            "id": 8,
+            "title": "",
+            "description": "Verify that the video upload functionality works correctly with the new library.",
+            "status": "completed",
+            "dependencies": [],
+            "details": "",
+            "testStrategy": ""
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "title": "Implement Hugo Integration",
+        "description": "Implement the Hugo integration to automatically create and update blog posts with video information.",
+        "status": "done",
+        "dependencies": [
+          3
+        ],
+        "priority": "medium",
+        "details": "1. Implement a function in Go to generate Hugo-compatible markdown files with video information (title, description, YouTube link).\n2. The generated files should be directly integrated into the Hugo site's content directory.\n3. Allow users to configure the Hugo site's content directory path.",
+        "testStrategy": "Test that Hugo blog posts are automatically created with the correct video information in the specified content directory.",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "",
+            "description": "Implement the function to generate Hugo-compatible markdown files.",
+            "status": "done",
+            "dependencies": [],
+            "details": "",
+            "testStrategy": ""
+          },
+          {
+            "id": 2,
+            "title": "",
+            "description": "Implement the configuration option for the Hugo site's content directory path.",
+            "status": "done",
+            "dependencies": [],
+            "details": "",
+            "testStrategy": ""
+          },
+          {
+            "id": 3,
+            "title": "",
+            "description": "Test the integration by generating and verifying the markdown files in the Hugo content directory.",
+            "status": "done",
+            "dependencies": [],
+            "details": "",
+            "testStrategy": ""
+          }
+        ]
+      },
+      {
+        "id": 5,
+        "title": "Implement Bluesky Integration",
+        "description": "Implement the Bluesky integration to post updates when new videos are uploaded.",
+        "details": "1. Authenticate with the Bluesky API.\n2. Implement a function to post updates to Bluesky with video information (title, link).\n3. Allow users to configure the Bluesky API key and account details.",
+        "testStrategy": "Test that updates are successfully posted to Bluesky when new videos are uploaded.",
+        "priority": "medium",
+        "dependencies": [
+          3
+        ],
+        "status": "done",
+        "subtasks": []
+      },
+      {
+        "id": 6,
+        "title": "Implement Error Handling and Logging",
+        "description": "Implement comprehensive error handling and logging throughout the application.",
+        "details": "1. Implement error handling for all API calls and file operations.\n2. Use a logging library to log errors, warnings, and informational messages.\n3. Provide informative error messages to the user.",
+        "testStrategy": "Simulate error conditions and verify that errors are handled correctly and logged appropriately.",
+        "priority": "medium",
+        "dependencies": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "status": "done",
+        "subtasks": []
+      },
+      {
+        "id": 7,
+        "title": "Implement Command-Line Interface",
+        "description": "Create a command-line interface for the tool.",
+        "status": "done",
+        "dependencies": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "priority": "high",
+        "details": "1. Use the `github.com/spf13/cobra` library to create a CLI.\n2. Implement commands for uploading videos, setting metadata, managing configuration, Hugo integration, and Bluesky integration.\n3. Provide help messages and usage instructions for all commands and options.",
+        "testStrategy": "Test all CLI commands and options to ensure they are working as expected.",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "",
+            "description": "Set up a basic Cobra CLI application structure.",
+            "status": "done",
+            "dependencies": [],
+            "details": "",
+            "testStrategy": ""
+          },
+          {
+            "id": 2,
+            "title": "",
+            "description": "Define the root command for the application.",
+            "status": "done",
+            "dependencies": [],
+            "details": "",
+            "testStrategy": ""
+          },
+          {
+            "id": 3,
+            "title": "",
+            "description": "Implement the 'upload' command with options for video file path, title, description, and other metadata.",
+            "status": "done",
+            "dependencies": [],
+            "details": "",
+            "testStrategy": ""
+          },
+          {
+            "id": 4,
+            "title": "",
+            "description": "Implement the 'config' command to view and modify configuration settings.",
+            "status": "done",
+            "dependencies": [],
+            "details": "",
+            "testStrategy": ""
+          },
+          {
+            "id": 5,
+            "title": "",
+            "description": "Implement the 'hugo' command to trigger Hugo blog post generation.",
+            "status": "done",
+            "dependencies": [],
+            "details": "",
+            "testStrategy": ""
+          },
+          {
+            "id": 6,
+            "title": "",
+            "description": "Implement the 'bluesky' command to post updates to Bluesky.",
+            "status": "done",
+            "dependencies": [],
+            "details": "",
+            "testStrategy": ""
+          },
+          {
+            "id": 7,
+            "title": "",
+            "description": "Ensure all commands have appropriate help messages and usage instructions.",
+            "status": "done",
+            "dependencies": [],
+            "details": "",
+            "testStrategy": ""
+          },
+          {
+            "id": 8,
+            "title": "",
+            "description": "Implement flags for setting configuration options via the command line, overriding the config file.",
+            "status": "done",
+            "dependencies": [],
+            "details": "",
+            "testStrategy": ""
+          },
+          {
+            "id": 9,
+            "title": "",
+            "description": "Add a flag to specify the config file path.",
+            "status": "done",
+            "dependencies": [],
+            "details": "",
+            "testStrategy": ""
+          },
+          {
+            "id": 10,
+            "title": "",
+            "description": "Implement validation for command-line arguments.",
+            "status": "done",
+            "dependencies": [],
+            "details": "",
+            "testStrategy": ""
+          },
+          {
+            "id": 11,
+            "title": "",
+            "description": "Implement autocompletion for commands and flags.",
+            "status": "done",
+            "dependencies": [],
+            "details": "",
+            "testStrategy": ""
+          },
+          {
+            "id": 12,
+            "title": "",
+            "description": "Refactor command handlers to use functions from other modules (video upload, Hugo integration, Bluesky integration).",
+            "status": "done",
+            "dependencies": [],
+            "details": "",
+            "testStrategy": ""
+          },
+          {
+            "id": 13,
+            "title": "",
+            "description": "Implement a 'version' command to display the application version.",
+            "status": "done",
+            "dependencies": [],
+            "details": "",
+            "testStrategy": ""
+          },
+          {
+            "id": 14,
+            "title": "",
+            "description": "Add a new subtask to handle errors when the config file is not found.",
+            "status": "done",
+            "dependencies": [],
+            "details": "",
+            "testStrategy": ""
+          },
+          {
+            "id": 15,
+            "title": "",
+            "description": "Implement a mechanism to display detailed error messages to the user when a command fails.",
+            "status": "done",
+            "dependencies": [],
+            "details": "",
+            "testStrategy": ""
+          },
+          {
+            "id": 16,
+            "title": "",
+            "description": "Implement a 'reset-config' command to reset the configuration to default values.",
+            "status": "done",
+            "dependencies": [],
+            "details": "",
+            "testStrategy": ""
+          }
+        ]
+      }
+    ],
+    "metadata": {
+      "created": "2025-08-11T17:55:11.315Z",
+      "updated": "2025-08-11T18:23:57.214Z",
+      "description": "Tasks for master context"
+    }
+  }
+}

@@ -1,0 +1,31 @@
+## Product Requirements Document: YouTube Automation Tool
+
+**1. Introduction**
+
+This document outlines the requirements for the YouTube Automation Tool, a command-line application designed to streamline the process of uploading and managing YouTube videos.
+
+**2. Purpose**
+
+The purpose of this tool is to automate the YouTube video publishing workflow, saving time and effort for content creators.
+
+**3. Scope**
+
+The scope of this project includes:
+
+*   Uploading videos to YouTube
+*   Setting video metadata (title, description, tags, category, privacy status)
+*   Integrating with Hugo for blog post creation
+*   Posting updates to Bluesky
+
+**4. Features**
+
+*   **Video Upload:** Upload videos to YouTube with specified metadata.
+*   **Metadata Management:** Allow users to set video title, description, tags, category, and privacy status.
+*   **Hugo Integration:** Automatically create and update Hugo blog posts with video information.
+*   **Bluesky Integration:** Post updates to Bluesky when new videos are uploaded.
+*   **Configuration:** Allow users to configure the tool via a YAML file and environment variables.
+*   **Error Handling:** Provide informative error messages and logging.
+
+**5. Target Audience**
+
+The target audience for this tool is content creators, YouTubers, and bloggers who want to automate their video publishing workflow.
